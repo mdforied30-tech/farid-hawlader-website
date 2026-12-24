@@ -37,14 +37,14 @@ document.addEventListener('DOMContentLoaded', function () {
     el.classList.add('reveal');
     var siblings = el.parentElement ? Array.from(el.parentElement.children).filter(function(c){return c.classList.contains('reveal')||c.classList.contains('card')||c.classList.contains('stat')||c.classList.contains('lang');}) : [];
     var idx = Math.max(0, siblings.indexOf(el));
-    el.style.setProperty('--d', Math.min(idx % 6, 5) * 0.09 + 's');
+    el.style.setProperty('--d', Math.min(idx % 6, 5) * 0.16 + 's');
   });
   if (reduced || !('IntersectionObserver' in window)) {
     targets.forEach(function (el) { el.classList.add('in'); });
   } else {
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
-    }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
+    }, { threshold: 0.22, rootMargin: '0px 0px -14% 0px' });
     targets.forEach(function (el) { io.observe(el); });
   }
   // 3D tilt (fine pointers only, touch-safe)

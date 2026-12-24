@@ -148,3 +148,14 @@ h1 .w{display:inline-block;transform-origin:50% 100%;animation:wordFlip .95s cub
 @media(max-width:900px){.hero-grid{grid-template-columns:1fr;gap:54px}.scene{min-height:380px}.photo-card img{height:290px}}
 @media(max-width:640px){.scene{min-height:350px}.chip-a{left:-4px}.chip-b{right:-4px}.chip-c{left:2px}.cube-wrap{right:2%;top:-44px;width:54px;height:54px}.glass-chip{font-size:.8rem;padding:9px 12px}.photo-card img{height:262px}}
 @media(prefers-reduced-motion:reduce){h1 .w,.scene,.hero-copy>*{opacity:1!important;transform:none!important}.particles{display:none}}
+
+/* V3 POP-POP scroll animation */
+.reveal{opacity:0}
+.reveal.in{opacity:1;animation:popIn .75s cubic-bezier(.34,1.56,.64,1) both;animation-delay:var(--d,0s)}
+@keyframes popIn{
+ 0%{opacity:0;transform:perspective(1000px) translateY(90px) scale(.7) rotateX(28deg)}
+ 55%{opacity:1;transform:perspective(1000px) translateY(-14px) scale(1.06) rotateX(-4deg)}
+ 75%{transform:perspective(1000px) translateY(5px) scale(.98) rotateX(2deg)}
+ 100%{opacity:1;transform:perspective(1000px) translateY(0) scale(1) rotateX(0)}
+}
+@media (prefers-reduced-motion:reduce){.reveal,.reveal.in{opacity:1!important;animation:none!important;transform:none!important}}
