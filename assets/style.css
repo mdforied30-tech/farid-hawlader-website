@@ -159,3 +159,6 @@ h1 .w{display:inline-block;transform-origin:50% 100%;animation:wordFlip .95s cub
  100%{opacity:1;transform:perspective(1000px) translateY(0) scale(1) rotateX(0)}
 }
 @media (prefers-reduced-motion:reduce){.reveal,.reveal.in{opacity:1!important;animation:none!important;transform:none!important}}
+
+/* V4 force pop even if phone animation setting off */
+.reveal.in{animation:popIn .8s cubic-bezier(.34,1.56,.64,1) both!important;animation-delay:var(--d,0s)!important}
