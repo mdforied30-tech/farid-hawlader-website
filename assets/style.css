@@ -162,3 +162,12 @@ h1 .w{display:inline-block;transform-origin:50% 100%;animation:wordFlip .95s cub
 
 /* V4 force pop even if phone animation setting off */
 .reveal.in{animation:popIn .8s cubic-bezier(.34,1.56,.64,1) both!important;animation-delay:var(--d,0s)!important}
+
+/* V5 bigger pop */
+@keyframes popIn{
+ 0%{opacity:0;transform:perspective(1000px) translateY(120px) scale(.55) rotateX(35deg)}
+ 50%{opacity:1;transform:perspective(1000px) translateY(-20px) scale(1.1) rotateX(-6deg)}
+ 75%{transform:perspective(1000px) translateY(8px) scale(.97) rotateX(3deg)}
+ 100%{opacity:1;transform:perspective(1000px) translateY(0) scale(1) rotateX(0)}
+}
+.reveal.in{animation-duration:1s!important}

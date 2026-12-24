@@ -30,7 +30,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
 // ===== Animation system =====
 document.addEventListener('DOMContentLoaded', function () {
-  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var reduced = false; // V5 force animation on all phones
   // Scroll reveal with stagger
   var targets = document.querySelectorAll('.card,.section-head,.faq-item,.cta-band,.stat,table,.lang,.note');
   targets.forEach(function (el) {
@@ -43,7 +43,7 @@ document.addEventListener('DOMContentLoaded', function () {
     targets.forEach(function (el) { el.classList.add('in'); });
   } else {
     var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+      entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); } else { e.target.classList.remove('in'); } });
     }, { threshold: 0.22, rootMargin: '0px 0px -14% 0px' });
     targets.forEach(function (el) { io.observe(el); });
   }
@@ -92,7 +92,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
 // ===== V2: real 3D scene, particles, word flip, parallax, magnetic =====
 document.addEventListener('DOMContentLoaded', function () {
-  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var reduced = false; // V5 force animation on all phones
   // Headline word flip-in (preserves .grad span)
   document.querySelectorAll('.hero h1').forEach(function (h1) {
     var i = 0;
