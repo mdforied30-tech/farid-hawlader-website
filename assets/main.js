@@ -32,21 +32,23 @@ document.addEventListener('DOMContentLoaded', function () {
 document.addEventListener('DOMContentLoaded', function () {
   var reduced = false; // V5 force animation on all phones
   // Scroll reveal with stagger
-  var targets = document.querySelectorAll('.card,.section-head,.faq-item,.cta-band,.stat,table,.lang,.note');
-  targets.forEach(function (el) {
-    el.classList.add('reveal');
-    var siblings = el.parentElement ? Array.from(el.parentElement.children).filter(function(c){return c.classList.contains('reveal')||c.classList.contains('card')||c.classList.contains('stat')||c.classList.contains('lang');}) : [];
-    var idx = Math.max(0, siblings.indexOf(el));
-    el.style.setProperty('--d', Math.min(idx % 6, 5) * 0.16 + 's');
+  var targets = document.querySelectorAll('.card,.section-head,.faq-item,.cta-band,.stat,table,.lang,.note,.hero .wrap>*,.demo-thumb,.price-card');
+  var dirs=['from-left','from-right','from-bottom','from-top'];
+  targets.forEach(function (el,i) {
+    el.classList.add('reveal'); el.classList.add(dirs[i%4]);
+    el.style.setProperty('--d', (i%3)*0.14 + 's');
   });
-  if (reduced || !('IntersectionObserver' in window)) {
-    targets.forEach(function (el) { el.classList.add('in'); });
-  } else {
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); } else { e.target.classList.remove('in'); } });
-    }, { threshold: 0.22, rootMargin: '0px 0px -14% 0px' });
-    targets.forEach(function (el) { io.observe(el); });
+  function checkPop(){
+    var vh=window.innerHeight;
+    targets.forEach(function(el){
+      var r=el.getBoundingClientRect();
+      if(r.top < vh*0.92 && r.bottom > vh*0.04){ el.classList.add('in'); }
+      else { el.classList.remove('in'); }
+    });
   }
+  window.addEventListener('scroll',checkPop,{passive:true});
+  window.addEventListener('resize',checkPop);
+  checkPop(); setTimeout(checkPop,300); setTimeout(checkPop,900);
   // 3D tilt (fine pointers only, touch-safe)
   if (!reduced && window.matchMedia('(pointer:fine)').matches) {
     document.querySelectorAll('.card').forEach(function (card) {
