@@ -32,23 +32,38 @@ document.addEventListener('DOMContentLoaded', function () {
 document.addEventListener('DOMContentLoaded', function () {
   var reduced = false; // V5 force animation on all phones
   // Scroll reveal with stagger
-  var targets = document.querySelectorAll('.card,.section-head,.faq-item,.cta-band,.stat,table,.lang,.note,.hero .wrap>*,.demo-thumb,.price-card');
-  var dirs=['from-left','from-right','from-bottom','from-top'];
-  targets.forEach(function (el,i) {
-    el.classList.add('reveal'); el.classList.add(dirs[i%4]);
-    el.style.setProperty('--d', (i%3)*0.14 + 's');
-  });
+  var targets = document.querySelectorAll('.card,.section-head,.faq-item,.cta-band,.stat,table,.lang,.note,.hero .wrap>*');
+  var dirs=[[-1,0],[1,0],[0,1],[0,-1]];
+  targets.forEach(function(el,i){ el.dataset.dir=i%4; el.dataset.delay=(i%3)*140; el.style.opacity='0'; });
+  function pop(el){
+    if(el.dataset.animating) return; el.dataset.animating='1';
+    var d=dirs[el.dataset.dir], delay=+el.dataset.delay, t0=null;
+    function frame(t){
+      if(!t0) t0=t;
+      var p=(t-t0-delay)/950;
+      if(p<0){ requestAnimationFrame(frame); return; }
+      if(p>=1){ el.style.opacity='1'; el.style.transform=''; delete el.dataset.animating; el.dataset.done='1'; return; }
+      var e=1-Math.pow(1-p,3), over=Math.sin(p*Math.PI)*0.08;
+      var x=d[0]*(1-e)*window.innerWidth*0.55, y=d[1]*(1-e)*160;
+      var sc=0.6+0.4*e+over, rot=(d[0]*-7+d[1]*4)*(1-e);
+      el.style.opacity=Math.min(1,p*2.2);
+      el.style.transform='translate('+x+'px,'+y+'px) scale('+sc+') rotate('+rot+'deg)';
+      requestAnimationFrame(frame);
+    }
+    requestAnimationFrame(frame);
+  }
   function checkPop(){
     var vh=window.innerHeight;
     targets.forEach(function(el){
       var r=el.getBoundingClientRect();
-      if(r.top < vh*0.92 && r.bottom > vh*0.04){ el.classList.add('in'); }
-      else { el.classList.remove('in'); }
+      var inside=r.top<vh*0.94 && r.bottom>vh*0.03;
+      if(inside && !el.dataset.done) pop(el);
+      if(!inside && el.dataset.done){ delete el.dataset.done; el.style.opacity='0'; }
     });
   }
   window.addEventListener('scroll',checkPop,{passive:true});
   window.addEventListener('resize',checkPop);
-  checkPop(); setTimeout(checkPop,300); setTimeout(checkPop,900);
+  checkPop(); setTimeout(checkPop,400); setTimeout(checkPop,1000);
   // 3D tilt (fine pointers only, touch-safe)
   if (!reduced && window.matchMedia('(pointer:fine)').matches) {
     document.querySelectorAll('.card').forEach(function (card) {
